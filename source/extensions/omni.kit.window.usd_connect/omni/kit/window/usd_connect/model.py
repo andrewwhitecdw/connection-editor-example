@@ -43,6 +43,8 @@ class AttributeModel(ui.AbstractItemModel):
             self._items = []
             usd_context = omni.usd.get_context()
             stage = usd_context.get_stage()
+            if stage is None:
+                return []
             prim = stage.GetPrimAtPath(self._path)
             if prim:
                 attributes = prim.GetAttributes()
